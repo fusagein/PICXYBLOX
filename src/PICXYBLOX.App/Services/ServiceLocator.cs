@@ -1,4 +1,7 @@
+using System.IO;
+using System.Windows.Interop;
 using Microsoft.Extensions.DependencyInjection;
+using PICXYBLOX.App.Shell;
 using PICXYBLOX.Backup;
 using PICXYBLOX.Customization;
 using PICXYBLOX.Diagnostics;
