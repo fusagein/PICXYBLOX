@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>PICXYBLOX.Diagnostics</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PICXYBLOX.Core\PICXYBLOX.Core.csproj" />
+    <ProjectReference Include="..\PICXYBLOX.Domain\PICXYBLOX.Domain.csproj" />
+    <ProjectReference Include="..\PICXYBLOX.Infrastructure\PICXYBLOX.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

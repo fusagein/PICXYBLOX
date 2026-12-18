@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>PICXYBLOX.Launcher</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PICXYBLOX.Core\PICXYBLOX.Core.csproj" />
+    <ProjectReference Include="..\PICXYBLOX.Domain\PICXYBLOX.Domain.csproj" />
+  </ItemGroup>
+</Project>

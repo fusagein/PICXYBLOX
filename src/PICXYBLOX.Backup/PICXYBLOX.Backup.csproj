@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>PICXYBLOX.Backup</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PICXYBLOX.Core\PICXYBLOX.Core.csproj" />
+    <ProjectReference Include="..\PICXYBLOX.Domain\PICXYBLOX.Domain.csproj" />
+    <ProjectReference Include="..\PICXYBLOX.Storage\PICXYBLOX.Storage.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>PICXYBLOX.IntegrationTests</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.*" />
+    <PackageReference Include="xunit" Version="2.*" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.*" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PICXYBLOX.Storage\PICXYBLOX.Storage.csproj" />
+    <ProjectReference Include="..\..\src\PICXYBLOX.Backup\PICXYBLOX.Backup.csproj" />
+    <ProjectReference Include="..\..\src\PICXYBLOX.Infrastructure\PICXYBLOX.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

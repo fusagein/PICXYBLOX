@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>PICXYBLOX.App</RootNamespace>
+    <AssemblyName>PICXYBLOX</AssemblyName>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.*" />
+    <PackageReference Include="Serilog" Version="4.*" />
+    <PackageReference Include="Serilog.Sinks.File" Version="6.*" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PICXYBLOX.Core\PICXYBLOX.Core.csproj" />
+    <ProjectReference Include="..\PICXYBLOX.Domain\PICXYBLOX.Domain.csproj" />
+    <ProjectReference Include="..\PICXYBLOX.Storage\PICXYBLOX.Storage.csproj" />
+    <ProjectReference Include="..\PICXYBLOX.Infrastructure\PICXYBLOX.Infrastructure.csproj" />
+    <ProjectReference Include="..\PICXYBLOX.UI\PICXYBLOX.UI.csproj" />
+    <ProjectReference Include="..\PICXYBLOX.Launcher\PICXYBLOX.Launcher.csproj" />
+    <ProjectReference Include="..\PICXYBLOX.Customization\PICXYBLOX.Customization.csproj" />
+    <ProjectReference Include="..\PICXYBLOX.FontManager\PICXYBLOX.FontManager.csproj" />
+    <ProjectReference Include="..\PICXYBLOX.Performance\PICXYBLOX.Performance.csproj" />
+    <ProjectReference Include="..\PICXYBLOX.Monitoring\PICXYBLOX.Monitoring.csproj" />
+    <ProjectReference Include="..\PICXYBLOX.Backup\PICXYBLOX.Backup.csproj" />
+    <ProjectReference Include="..\PICXYBLOX.Profiles\PICXYBLOX.Profiles.csproj" />
+    <ProjectReference Include="..\PICXYBLOX.Diagnostics\PICXYBLOX.Diagnostics.csproj" />
+    <ProjectReference Include="..\PICXYBLOX.Startup\PICXYBLOX.Startup.csproj" />
+    <ProjectReference Include="..\PICXYBLOX.Extensions\PICXYBLOX.Extensions.csproj" />
+    <ProjectReference Include="..\PICXYBLOX.Sync\PICXYBLOX.Sync.csproj" />
+  </ItemGroup>
+</Project>
