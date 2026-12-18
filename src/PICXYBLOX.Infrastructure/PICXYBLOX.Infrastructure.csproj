@@ -5,6 +5,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="System.Management" Version="10.*" />
+    <PackageReference Include="System.Diagnostics.PerformanceCounter" Version="10.*" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\PICXYBLOX.Core\PICXYBLOX.Core.csproj" />

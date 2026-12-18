@@ -53,7 +53,7 @@ public class FolderSyncProvider : ICloudSyncProvider
                 .ToList();
             return Task.FromResult<IReadOnlyList<string>>(files);
         }
-        catch { return Task.FromResult<IReadOnlyList<string>>(Array.Empty<string>); }
+        catch { return Task.FromResult<IReadOnlyList<string>>(Array.Empty<string>()); }
     }
 }
 

@@ -2,7 +2,7 @@ namespace PICXYBLOX.Domain.Enums;
 
 public enum CompatibilityLevel { Supported, Conditional, Unsupported }
 
-public enum ProfileKind { Experience, Performance, Customization, Startup, Audio, Font }
+public enum ProfileKind { Experience, Performance, Customization, Startup, Audio, Font, Custom }
 
 public enum BackupCategory { Full, Selective, PreLaunch, PreOptimization, PreCustomization, PreUpdate, Manual, Automatic }
 
