@@ -1,48 +1,98 @@
 using System.Reflection;
+using System.Runtime.ExceptionServices;
 using PICXYBLOX.UI.Controls;
 using Xunit;
 
 namespace PICXYBLOX.UITests;
 
 /// <summary>
-/// UI-layer tests that run headless: design system contract checks and
-/// page type presence. Full interactive UI tests require a desktop session.
+/// Runs WPF control construction on a dedicated STA thread (required by WPF,
+/// including on headless CI runners).
+/// </summary>
+internal static class StaRunner
+{
+    public static void Run(Action action)
+    {
+        Exception? captured = null;
+        var thread = new Thread(() =>
+        {
+            try { action(); }
+            catch (Exception ex) { captured = ex; }
+        });
+        thread.SetApartmentState(ApartmentState.STA);
+        thread.Start();
+        thread.Join();
+        if (captured is not null) ExceptionDispatchInfo.Capture(captured).Throw();
+    }
+
+    public static T Run<T>(Func<T> func)
+    {
+        T? result = default;
+        Exception? captured = null;
+        var thread = new Thread(() =>
+        {
+            try { result = func(); }
+            catch (Exception ex) { captured = ex; }
+        });
+        thread.SetApartmentState(ApartmentState.STA);
+        thread.Start();
+        thread.Join();
+        if (captured is not null) ExceptionDispatchInfo.Capture(captured).Throw();
+        return result!;
+    }
+}
+
+/// <summary>
+/// UI-layer tests: design system contract checks and page type presence.
+/// Full interactive UI tests require a desktop session.
 /// </summary>
 public class DesignSystemContractTests
 {
     [Fact]
     public void UiFactory_ProducesTextBlocks()
     {
-        var title = Ui.Title("Hello");
-        Assert.Equal("Hello", title.Text);
-        Assert.Equal(28, title.FontSize);
+        StaRunner.Run(() =>
+        {
+            var title = Ui.Title("Hello");
+            Assert.Equal("Hello", title.Text);
+            Assert.Equal(28, title.FontSize);
 
-        var muted = Ui.Muted("m");
-        Assert.Equal(12, muted.FontSize);
+            var muted = Ui.Muted("m");
+            Assert.Equal(12, muted.FontSize);
+        });
     }
 
     [Fact]
     public void CompatChip_UsesCorrectColors()
     {
-        var supported = Ui.CompatChip("SUPPORTED");
-        Assert.NotNull(supported);
-        var unsupported = Ui.CompatChip("UNSUPPORTED");
-        Assert.NotNull(unsupported);
+        StaRunner.Run(() =>
+        {
+            var supported = Ui.CompatChip("SUPPORTED");
+            Assert.NotNull(supported);
+            var unsupported = Ui.CompatChip("UNSUPPORTED");
+            Assert.NotNull(unsupported);
+        });
     }
 
     [Fact]
     public void MetricCard_ContainsLabelAndValue()
     {
-        var card = Ui.MetricCard("CPU", "42%", "live");
-        var sp = (System.Windows.Controls.StackPanel)card.Child!;
-        Assert.Equal(3, sp.Children.Count);
+        StaRunner.Run(() =>
+        {
+            var card = Ui.MetricCard("CPU", "42%", "live");
+            var sp = (System.Windows.Controls.StackPanel)card.Child!;
+            Assert.Equal(3, sp.Children.Count);
+        });
     }
 
     [Fact]
     public void EmptyState_ShowsMessage()
     {
-        var state = Ui.EmptyState("🔍", "Nothing", "msg");
-        Assert.NotNull(state.Child);
+        StaRunner.Run(() =>
+        {
+            var state = Ui.EmptyState("🔍", "Nothing", "msg");
+            Assert.NotNull(state.Child);
+        });
     }
 }
 
@@ -51,15 +101,10 @@ public class ArchitectureContractTests
     [Fact]
     public void AllPageTypes_Exist()
     {
-        // The App assembly hosts the page types; verify the UI contract points exist.
+        // The UI assembly hosts the shared design-system contracts.
         var uiAssembly = typeof(Ui).Assembly;
         Assert.Contains("PICXYBLOX.UI", uiAssembly.FullName);
-
-        var expectedControls = new[] { "Ui" };
-        foreach (var name in expectedControls)
-        {
-            Assert.NotNull(uiAssembly.GetTypes().FirstOrDefault(t => t.Name == name));
-        }
+        Assert.NotNull(uiAssembly.GetTypes().FirstOrDefault(t => t.Name == "Ui"));
     }
 
     [Fact]
