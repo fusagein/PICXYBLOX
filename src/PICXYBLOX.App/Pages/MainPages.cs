@@ -1,6 +1,7 @@
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using PICXYBLOX.App.Services;
 using PICXYBLOX.UI.Controls;
 
@@ -63,29 +64,27 @@ public class DashboardPage : PageScaffold
 {
     public DashboardPage() : base("📊", "Dashboard", "System status, active profiles and quick actions — all metrics are real system data.")
     {
-        var services = ServiceLocator;
-
-        // Status cards
+                // Status cards
         var grid = new UniformGrid { Columns = 4, Margin = new Thickness(0, 0, 0, 16) };
 
-        var locator = services.Get<Infrastructure.RobloxLocator>();
+        var locator = ServiceLocator.Get<Infrastructure.RobloxLocator>();
         var install = locator.GetLatestInstallation();
         grid.Children.Add(Ui.MetricCard("ROBLOX INSTALLATION",
             install is null ? "Not detected" : $"v{install.VersionString}",
             install is null ? "Install from roblox.com" : "Supported location found"));
 
-        var monitor = services.Get<Infrastructure.RobloxProcessMonitor>();
+        var monitor = ServiceLocator.Get<Infrastructure.RobloxProcessMonitor>();
         var state = monitor.GetState();
         grid.Children.Add(Ui.MetricCard("ROBLOX PROCESS",
             state.IsRunning ? "Running" : "Stopped",
             state.IsRunning ? $"PID {state.ProcessId}" : "Launch from Smart Launcher"));
 
-        var profiles = services.Get<Profiles.ProfileService>();
+        var profiles = ServiceLocator.Get<Profiles.ProfileService>();
         var active = profiles.GetActive(Domain.Enums.ProfileKind.Experience);
         grid.Children.Add(Ui.MetricCard("ACTIVE PROFILE", active?.Name ?? "General", "Experience profile"));
 
-        var backupDir = services.Get<Backup.BackupEngine>().BackupRoot;
-        var backups = services.Get<Storage.BackupRecordRepository>().GetAll();
+        var backupDir = ServiceLocator.Get<Backup.BackupEngine>().BackupRoot;
+        var backups = ServiceLocator.Get<Storage.BackupRecordRepository>().GetAll();
         grid.Children.Add(Ui.MetricCard("LAST BACKUP",
             backups.Count > 0 ? backups[0].CreatedAt.ToLocalTime().ToString("g") : "Never",
             $"{backups.Count} backup(s) total"));
@@ -115,19 +114,19 @@ public class DashboardPage : PageScaffold
         var actions = new WrapPanel();
         actions.Children.Add(Ui.PrimaryButton("🚀 Launch Roblox", (_, _) =>
         {
-            services.Get<Infrastructure.RobloxLaunchService>().LaunchOfficial();
-            services.Get<Storage.ActivityLogRepository>().Add("Launcher", "Launch", "Roblox launch requested from Dashboard.");
+            ServiceLocator.Get<Infrastructure.RobloxLaunchService>().LaunchOfficial();
+            ServiceLocator.Get<Storage.ActivityLogRepository>().Add("Launcher", "Launch", "Roblox launch requested from Dashboard.");
             MessageBox.Show("Roblox launch requested through the official protocol.", "PICXYBLOX");
         }));
         actions.Children.Add(Ui.SecondaryButton("🎨 Open Customization", (_, _) => MessageBox.Show("Use the sidebar: ROBLOX CUSTOMIZATION → Customization Dashboard.", "PICXYBLOX")));
         actions.Children.Add(Ui.SecondaryButton("💾 Create Backup", async (_, _) =>
         {
-            var engine = services.Get<Backup.BackupEngine>();
+            var engine = ServiceLocator.Get<Backup.BackupEngine>();
             var files = CollectManagedFiles();
             var rec = engine.Create(files, Domain.Enums.BackupCategory.Manual, "Dashboard quick backup",
                 install?.VersionString, Core.AppConstants.AppVersion);
-            services.Get<Storage.BackupRecordRepository>().Add(rec);
-            services.Get<Storage.ActivityLogRepository>().Add("Backup", "Create", rec.FilePath);
+            ServiceLocator.Get<Storage.BackupRecordRepository>().Add(rec);
+            ServiceLocator.Get<Storage.ActivityLogRepository>().Add("Backup", "Create", rec.FilePath);
             MessageBox.Show($"Backup created:\n{rec.FilePath}", "PICXYBLOX");
             await Task.CompletedTask;
         }));
@@ -146,7 +145,7 @@ public class DashboardPage : PageScaffold
 
         // Recent activity
         var activityCard = Section("🕘 Recent Activity");
-        var logs = services.Get<Storage.ActivityLogRepository>().Query(limit: 8);
+        var logs = ServiceLocator.Get<Storage.ActivityLogRepository>().Query(limit: 8);
         var logPanel = new StackPanel();
         if (logs.Count == 0)
             logPanel.Children.Add(Ui.Muted("No activity recorded yet."));

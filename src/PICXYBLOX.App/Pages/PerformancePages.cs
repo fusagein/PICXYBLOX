@@ -1,8 +1,10 @@
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using PICXYBLOX.App.Services;
 using PICXYBLOX.Domain.Enums;
+using PICXYBLOX.Domain.Models;
 using PICXYBLOX.UI.Controls;
 
 namespace PICXYBLOX.App.Pages;
@@ -427,7 +429,7 @@ public class RestoreCenterPage : PageScaffold
                 var result = engine.Restore(rec.FilePath, Core.AppPaths.DataRoot);
                 MessageBox.Show(result.Message, "PICXYBLOX");
                 ServiceLocator.Get<Storage.ActivityLogRepository>().Add("Restore", "Restore",
-                    $"{rec.Id}: {result.Message}", result.Success ? LogLevel.Info : LogLevel.Error);
+                    $"{rec.Id}: {result.Message}", result.Ok ? LogLevel.Info : LogLevel.Error);
             }));
             panel.Children.Add(row);
         }

@@ -1,4 +1,6 @@
 using System.IO;
+using System.Net.Http;
+using Serilog;
 using System.Windows.Interop;
 using Microsoft.Extensions.DependencyInjection;
 using PICXYBLOX.App.Shell;
