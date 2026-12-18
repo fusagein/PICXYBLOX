@@ -1,0 +1,82 @@
+name: 🚀 Release (Heavy Runner)
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g. 1.0.0)'
+        required: true
+        default: '1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: 📥 Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 🧰 Setup .NET 10 LTS
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: 📦 Restore dependencies
+        run: dotnet restore PICXYBLOX.sln
+
+      - name: 🔨 Build solution (Release)
+        run: dotnet build PICXYBLOX.sln -c Release --no-restore
+
+      - name: 🧪 Run all tests
+        run: |
+          dotnet test tests/PICXYBLOX.UnitTests/PICXYBLOX.UnitTests.csproj -c Release --no-build
+          dotnet test tests/PICXYBLOX.IntegrationTests/PICXYBLOX.IntegrationTests.csproj -c Release --no-build
+          dotnet test tests/PICXYBLOX.UITests/PICXYBLOX.UITests.csproj -c Release --no-build
+
+      - name: 📦 Publish portable build (win-x64, self-contained)
+        run: dotnet publish src/PICXYBLOX.App/PICXYBLOX.App.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false -p:PublishReadyToRun=true -o publish/portable
+
+      - name: 🗜️ Create portable ZIP
+        run: Compress-Archive -Path publish/portable/* -DestinationPath publish/PICXYBLOX-portable-win-x64.zip -Force
+
+      - name: 📐 Compute checksums
+        run: |
+          Get-ChildItem publish/*.zip | ForEach-Object {
+            $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash
+            "$hash  $($_.Name)" | Out-File -Append publish/SHA256SUMS.txt
+          }
+
+      - name: 🏗️ Build WiX installer
+        run: |
+          dotnet tool install --global wix --version 5.*
+          wix extension add WixToolset.Util.wixext
+          wix build installer/Product.wxs -o publish/PICXYBLOX-Setup.msi -d PublishDir=../publish/portable -arch x64
+        continue-on-error: true
+
+      - name: 📤 Upload release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-artifacts
+          path: |
+            publish/*.zip
+            publish/*.msi
+            publish/SHA256SUMS.txt
+          retention-days: 90
+
+      - name: 🏷️ Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "🔮 PICXYBLOX ${{ github.event.inputs.version || github.ref_name }}"
+          generate_release_notes: true
+          files: |
+            publish/PICXYBLOX-portable-win-x64.zip
+            publish/PICXYBLOX-Setup.msi
+            publish/SHA256SUMS.txt
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

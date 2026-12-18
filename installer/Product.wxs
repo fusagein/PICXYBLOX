@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  PICXYBLOX WiX Toolset v5 installer definition.
+  Builds the published portable output into a Windows MSI package.
+  Variable: PublishDir = path to the published app folder.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="PICXYBLOX"
+           Manufacturer="FUSAGEIN"
+           Version="1.0.0"
+           UpgradeCode="A1B2C3D4-E5F6-4A5B-8C7D-9E0F1A2B3C4D"
+           Scope="perMachine">
+    <SummaryInformation Description="Roblox Client Customization, Optimization &amp; Management Suite" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of PICXYBLOX is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="PICXYBLOX" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="PICXYBLOX" />
+    </StandardDirectory>
+
+    <Fragment>
+      <ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER">
+        <Files Include="$(var.PublishDir)\**" />
+      </ComponentGroup>
+    </Fragment>
+
+    <Fragment>
+      <Component Id="ApplicationShortcut" Directory="ApplicationProgramsFolder">
+        <Shortcut Id="AppShortcut"
+                  Name="PICXYBLOX"
+                  Description="Roblox Client Customization, Optimization &amp; Management Suite"
+                  Target="[INSTALLFOLDER]PICXYBLOX.exe"
+                  WorkingDirectory="INSTALLFOLDER" />
+        <RegistryValue Root="HKCU" Key="Software\PICXYBLOX" Name="installed" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </Fragment>
+
+    <Feature Id="Main" Title="PICXYBLOX" Level="1">
+      <ComponentGroupRef Id="ProductComponents" />
+      <ComponentRef Id="ApplicationShortcut" />
+    </Feature>
+  </Package>
+</Wix>
