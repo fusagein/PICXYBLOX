@@ -7,5 +7,6 @@
     <ProjectReference Include="..\PICXYBLOX.Core\PICXYBLOX.Core.csproj" />
     <ProjectReference Include="..\PICXYBLOX.Domain\PICXYBLOX.Domain.csproj" />
     <ProjectReference Include="..\PICXYBLOX.Storage\PICXYBLOX.Storage.csproj" />
+    <ProjectReference Include="..\PICXYBLOX.Backup\PICXYBLOX.Backup.csproj" />
   </ItemGroup>
 </Project>

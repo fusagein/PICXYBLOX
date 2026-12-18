@@ -11,5 +11,7 @@
     <ProjectReference Include="..\PICXYBLOX.Domain\PICXYBLOX.Domain.csproj" />
     <ProjectReference Include="..\PICXYBLOX.Infrastructure\PICXYBLOX.Infrastructure.csproj" />
     <ProjectReference Include="..\PICXYBLOX.Storage\PICXYBLOX.Storage.csproj" />
+    <ProjectReference Include="..\PICXYBLOX.Customization\PICXYBLOX.Customization.csproj" />
+    <ProjectReference Include="..\PICXYBLOX.Backup\PICXYBLOX.Backup.csproj" />
   </ItemGroup>
 </Project>
